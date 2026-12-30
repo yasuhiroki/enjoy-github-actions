@@ -1,15 +1,11 @@
+name: event schedule
+
 on:
   schedule:
-    - cron:  0 0 * * *
-name: schedule event
+    - cron: '0 0 * * *'
+
+permissions: {}
+
 jobs:
-  build:
-    name: test
-    runs-on: ubuntu-latest
-    steps:
-      - name: env
-        run: |
-          env | sort
-      - name: event
-        run: |
-          cat $GITHUB_EVENT_PATH | jq .
+  print_event:
+    uses: ./.github/workflows/event_workflow_call.yml
