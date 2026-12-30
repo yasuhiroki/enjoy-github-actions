@@ -1,6 +1,6 @@
-name: event project_column
+name: event merge_group
 
-on: project_column
+on: merge_group
 
 permissions: {}
 

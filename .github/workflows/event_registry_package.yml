@@ -1,6 +1,6 @@
-name: event project
+name: event registry_package
 
-on: project
+on: registry_package
 
 permissions: {}
 

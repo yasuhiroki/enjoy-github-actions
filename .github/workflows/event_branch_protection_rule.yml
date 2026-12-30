@@ -1,6 +1,6 @@
-name: event member
+name: event branch_protection_rule
 
-on: member
+on: branch_protection_rule
 
 permissions: {}
 

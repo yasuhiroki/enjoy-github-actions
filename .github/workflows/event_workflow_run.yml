@@ -1,0 +1,17 @@
+name: event workflow_run
+
+on:
+  workflow_run:
+    workflows:
+      - event push
+      - event workflow_dispatch
+    types:
+      - requested
+      - in_progress
+      - completed
+
+permissions: {}
+
+jobs:
+  print_event:
+    uses: ./.github/workflows/event_workflow_call.yml

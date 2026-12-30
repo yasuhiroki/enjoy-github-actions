@@ -1,0 +1,9 @@
+name: event release
+
+on: release
+
+permissions: {}
+
+jobs:
+  print_event:
+    uses: ./.github/workflows/event_workflow_call.yml

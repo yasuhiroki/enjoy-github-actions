@@ -1,0 +1,33 @@
+name: event pull_request_target
+
+on:
+  pull_request_target:
+    types:
+      - assigned
+      - unassigned
+      - labeled
+      - unlabeled
+      - opened
+      - edited
+      - closed
+      - reopened
+      - synchronize
+      - converted_to_draft
+      - ready_for_review
+      - locked
+      - unlocked
+      - review_requested
+      - review_request_removed
+      - auto_merge_enabled
+      - auto_merge_disabled
+      - enqueued
+      - dequeued
+      - milestoned
+      - demilestoned
+
+# Keep zero permissions and never checkout PR head in pull_request_target.
+permissions: {}
+
+jobs:
+  print_event:
+    uses: ./.github/workflows/event_workflow_call.yml

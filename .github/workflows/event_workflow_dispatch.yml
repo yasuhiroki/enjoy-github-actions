@@ -1,0 +1,41 @@
+name: event workflow_dispatch
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: String input
+        required: false
+        type: string
+        default: hello
+      flag:
+        description: Boolean input
+        required: false
+        type: boolean
+        default: false
+      level:
+        description: Choice input
+        required: false
+        type: choice
+        default: info
+        options:
+          - info
+          - warning
+          - debug
+      count:
+        description: Number input
+        required: false
+        type: number
+        default: 1
+      target_environment:
+        description: Environment input (optional; requires repository Environments to list options)
+        required: false
+        type: environment
+
+permissions: {}
+
+jobs:
+  print_event:
+    uses: ./.github/workflows/event_workflow_call.yml
+    with:
+      caller_inputs: ${{ toJson(inputs) }}

@@ -1,0 +1,9 @@
+name: event discussion
+
+on: discussion
+
+permissions: {}
+
+jobs:
+  print_event:
+    uses: ./.github/workflows/event_workflow_call.yml

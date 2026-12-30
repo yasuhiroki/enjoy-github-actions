@@ -1,0 +1,14 @@
+name: event image_version
+
+on:
+  image_version:
+    names:
+      - '*'
+    versions:
+      - '*'
+
+permissions: {}
+
+jobs:
+  print_event:
+    uses: ./.github/workflows/event_workflow_call.yml

@@ -1,6 +1,6 @@
-name: event project_card
+name: event discussion_comment
 
-on: project_card
+on: discussion_comment
 
 permissions: {}
 
