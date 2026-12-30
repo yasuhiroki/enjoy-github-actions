@@ -1,10 +1,63 @@
-# こんな風に steps を共通化できたらいいな...
-name: 'Print Event Data'
-description: 'Print GitHub Actions Event Data'
+name: Print Event Data
+description: Print GitHub Actions environment variables, event payload, and contexts
 runs:
-  - name: env
-    run: |
-      env | sort
-  - name: event
-    run: |
-      cat $GITHUB_EVENT_PATH | jq .
+  using: composite
+  steps:
+    - name: Write step summary
+      shell: bash
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+        EVENT_ACTION: ${{ github.event.action }}
+        WORKFLOW: ${{ github.workflow }}
+        ACTOR: ${{ github.actor }}
+        REF: ${{ github.ref }}
+        SHA: ${{ github.sha }}
+      run: |
+        {
+          echo "## Event Summary: \`${EVENT_NAME}\`"
+          echo ""
+          echo "| Key | Value |"
+          echo "| --- | --- |"
+          echo "| event_name | \`${EVENT_NAME}\` |"
+          echo "| event.action | \`${EVENT_ACTION:-(none)}\` |"
+          echo "| workflow | \`${WORKFLOW}\` |"
+          echo "| actor | \`${ACTOR}\` |"
+          echo "| ref | \`${REF}\` |"
+          echo "| sha | \`${SHA}\` |"
+        } >> "$GITHUB_STEP_SUMMARY"
+    - name: Dump environment variables
+      shell: bash
+      run: env | sort
+    - name: Dump event payload (GITHUB_EVENT_PATH)
+      shell: bash
+      run: jq . "$GITHUB_EVENT_PATH"
+    - name: Dump GitHub context
+      shell: bash
+      env:
+        CONTEXT: ${{ toJson(github) }}
+      run: printf '%s\n' "$CONTEXT"
+    - name: Dump env context
+      shell: bash
+      env:
+        CONTEXT: ${{ toJson(env) }}
+      run: printf '%s\n' "$CONTEXT"
+    - name: Dump job context
+      shell: bash
+      env:
+        CONTEXT: ${{ toJson(job) }}
+      run: printf '%s\n' "$CONTEXT"
+    - name: Dump steps context
+      shell: bash
+      env:
+        CONTEXT: ${{ toJson(steps) }}
+      run: printf '%s\n' "$CONTEXT"
+    - name: Dump runner context
+      shell: bash
+      env:
+        CONTEXT: ${{ toJson(runner) }}
+      run: printf '%s\n' "$CONTEXT"
+    - name: Dump inputs context
+      shell: bash
+      env:
+        CONTEXT: ${{ toJson(inputs) }}
+      run: printf '%s\n' "$CONTEXT"

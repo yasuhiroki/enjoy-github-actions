@@ -1,0 +1,87 @@
+name: event workflow_call
+
+on:
+  workflow_call:
+    inputs:
+      caller_inputs:
+        description: JSON-serialized inputs from caller workflow (e.g. workflow_dispatch)
+        required: false
+        type: string
+        default: ''
+
+permissions: {}
+
+jobs:
+  print_event:
+    name: print event
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write step summary
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          WORKFLOW: ${{ github.workflow }}
+          WORKFLOW_REF: ${{ github.workflow_ref }}
+          ACTOR: ${{ github.actor }}
+          REF: ${{ github.ref }}
+          SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          {
+            echo "## Event Summary: \`${EVENT_NAME}\`"
+            echo ""
+            echo "| Key | Value |"
+            echo "| --- | --- |"
+            echo "| event_name | \`${EVENT_NAME}\` |"
+            echo "| event.action | \`${EVENT_ACTION:-(none)}\` |"
+            echo "| workflow | \`${WORKFLOW}\` |"
+            echo "| workflow_ref | \`${WORKFLOW_REF}\` |"
+            echo "| actor | \`${ACTOR}\` |"
+            echo "| ref | \`${REF}\` |"
+            echo "| sha | \`${SHA}\` |"
+            echo "| run_id | \`${RUN_ID}\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Dump environment variables
+        run: env | sort
+      - name: Dump event payload (GITHUB_EVENT_PATH)
+        run: jq . "$GITHUB_EVENT_PATH"
+      - name: Dump GitHub context
+        env:
+          CONTEXT: ${{ toJson(github) }}
+        run: printf '%s\n' "$CONTEXT"
+      - name: Dump env context
+        env:
+          CONTEXT: ${{ toJson(env) }}
+        run: printf '%s\n' "$CONTEXT"
+      - name: Dump vars context
+        env:
+          CONTEXT: ${{ toJson(vars) }}
+        run: printf '%s\n' "$CONTEXT"
+      - name: Dump job context
+        env:
+          CONTEXT: ${{ toJson(job) }}
+        run: printf '%s\n' "$CONTEXT"
+      - name: Dump steps context
+        env:
+          CONTEXT: ${{ toJson(steps) }}
+        run: printf '%s\n' "$CONTEXT"
+      - name: Dump runner context
+        env:
+          CONTEXT: ${{ toJson(runner) }}
+        run: printf '%s\n' "$CONTEXT"
+      - name: Dump strategy context
+        env:
+          CONTEXT: ${{ toJson(strategy) }}
+        run: printf '%s\n' "$CONTEXT"
+      - name: Dump matrix context
+        env:
+          CONTEXT: ${{ toJson(matrix) }}
+        run: printf '%s\n' "$CONTEXT"
+      - name: Dump needs context
+        env:
+          CONTEXT: ${{ toJson(needs) }}
+        run: printf '%s\n' "$CONTEXT"
+      - name: Dump inputs context
+        env:
+          CONTEXT: ${{ toJson(inputs) }}
+        run: printf '%s\n' "$CONTEXT"
