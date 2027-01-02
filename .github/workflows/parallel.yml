@@ -2,7 +2,10 @@ name: Parallel
 
 on:
   push:
-    branches: [ master ]
+    branches:
+      - master
+
+permissions: {}
 
 jobs:
   build:
@@ -11,35 +14,27 @@ jobs:
       matrix:
         node: [0, 1, 2]
     steps:
-    - name: Echo
-      run: |
-        mkdir -p out
-        echo ${{ matrix.node }} > out/${{ matrix.node }}.txt
-    - name: Upload
-      uses: actions/upload-artifact@master
-      with:
-        name: out-${{ matrix.node }}
-        path: out
-    - name: Download
-      uses: actions/download-artifact@master
-      with:
-        name: out-${{ matrix.node }}
-    - name: Print
-      run: |
-        ls out
-        cat out/*
+      - name: Echo
+        run: |
+          mkdir -p out
+          echo "${{ matrix.node }}" > "out/${{ matrix.node }}.txt"
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: out-${{ matrix.node }}
+          path: out
   result:
     runs-on: ubuntu-latest
     needs: build
     steps:
-    - name: Download
-      uses: actions/download-artifact@master
-      with:
-        pattern: out-*
-        path: out
-        merge-multiple: true
-    - name: Print
-      run: |
-        ls
-        ls out
-        cat out/*
+      - name: Download
+        uses: actions/download-artifact@v8
+        with:
+          pattern: out-*
+          path: out
+          merge-multiple: true
+      - name: Print
+        run: |
+          ls
+          ls out
+          cat out/*
