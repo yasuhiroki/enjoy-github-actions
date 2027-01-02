@@ -6,7 +6,7 @@ jobs:
   command:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
     - name: ::error
       run: |
         echo "::error file=.github/workflows/command-error.yml,line=1,col=1::error message"
