@@ -1,15 +1,15 @@
 ```
 {
-  "token": "ghs_15368_eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJhdXRobmQiLCJjdHgiOiJNYVFmdUxfeXBacDlibVFFUTJudXlVanFvckF2cmFnaVhoYUh1N1RnV1BGU1phRWNBQUVVX0lJIiwiZXhwIjoxNzk4NjgxNzI0LCJpYXQiOjE3OTg2NzgxMjQsImlzcyI6ImdpdGh1YiIsImp0aSI6ImNlY2MyZDk2LTE3ZjYtNDdhYy1iZDY2LTc0MGZmZjVhNzc4YSIsInZlciI6M30.2Od2wurKwLYILUYopKBd6yKvIlR9WuOtBlYsELexqyRKSWTDWgZN8moerk6Ntya2jUrI0Q0DWsB1jIw82S3Gxw",
+  "token": "ghs_15368_eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJhdXRobmQiLCJjdHgiOiJfV0dGWC0xNUFKQklueEFDbjdSTElUTEdlRnhmd19LSXhTdkVkQkNxS2toTW9WQ3FoUWZFd2tnIiwiZXhwIjoxNzk4ODU0NTEzLCJpYXQiOjE3OTg4NTA5MTMsImlzcyI6ImdpdGh1YiIsImp0aSI6IjRhYTRjZGFhLWE5ZTQtNDMxYS1iYjQ5LWFjMWY5ZmQ3NmJiNiIsInZlciI6M30.6vql4i8rGgKxAOktPNJk4RrwO4Ubiaw83AGEBOhzO-ZCHnSZqNcPCUHKePKBbG1JJqsEljYsc0XW-a8aWK1D5w",
   "job": "build",
   "ref": "refs/heads/master",
-  "sha": "c7877e1c84268baabdb70c7ba6b2e07b8d48fd4e",
+  "sha": "303c9df9a4b0f3cfa7b1b2fe9671100b7ba25e7e",
   "repository": "yasuhiroki/enjoy-github-actions",
   "repository_owner": "yasuhiroki",
   "repository_owner_id": "3108110",
   "repositoryUrl": "git://github.com/yasuhiroki/enjoy-github-actions.git",
-  "run_id": "52873492069",
-  "run_number": "82",
+  "run_id": "53225212371",
+  "run_number": "84",
   "retention_days": "90",
   "run_attempt": "1",
   "artifact_cache_size_limit": "10",
@@ -28,9 +28,9 @@
   "ref_type": "branch",
   "secret_source": "Actions",
   "event": {
-    "after": "c7877e1c84268baabdb70c7ba6b2e07b8d48fd4e",
+    "after": "303c9df9a4b0f3cfa7b1b2fe9671100b7ba25e7e",
     "base_ref": null,
-    "before": "1b7abe25192da4da61b975fd34783a08ad4de6fd",
+    "before": "cbd4cdf124506a28ddf434ca94462e0732ca8629",
     "commits": [
       {
         "author": {
@@ -44,11 +44,11 @@
           "username": "yasuhiroki"
         },
         "distinct": true,
-        "id": "ed999400d047aedf863724168a4695d691a290d6",
-        "message": "build: update npm",
-        "timestamp": "2026-12-31T09:38:22+09:00",
-        "tree_id": "a4f40c534a211c83f6cf26a577485ef9e43f9954",
-        "url": "https://github.com/yasuhiroki/enjoy-github-actions/commit/ed999400d047aedf863724168a4695d691a290d6"
+        "id": "519cee87fe51347f2e44f75ddd42f731592eeed6",
+        "message": "fix(workflows): resolve failures in release, push, parallel, and cleanup workflows\n\nFour non-event workflows were failing on master pushes, Dependabot branches,\nor PR closes:\n- release-management.yml referenced release-drafter/release-drafter@master,\n  which no longer exists after upstream renamed its default branch to main.\n- commit_and_push.yml interpolated ${{ toJson(github) }} directly into a\n  single-quoted shell command (breaking on apostrophes in commit messages)\n  and ran on Dependabot branches where GITHUB_TOKEN is read-only (403 on\n  push).\n- parallel.yml called download-artifact immediately after upload-artifact in\n  the same job, hitting Artifact API eventual-consistency delays where\n  ListArtifacts returned an empty list.\n- pull_request-branch_cleanup.yml used jessfraz/branch-cleanup-action@master,\n  an Actions v1 repository without action.yml that fails during job setup.\n\nUpdate each workflow to current GitHub Actions practices:\n- release-management.yml: use release-drafter/release-drafter@v8 with\n  concurrency serialization and minimal permissions (contents: write,\n  pull-requests: read).\n- commit_and_push.yml: restrict to master pushes, use actions/checkout@v7,\n  pass github context through env instead of direct shell interpolation,\n  guard empty commits, and push via origin with contents: write.\n- parallel.yml: remove the redundant same-job download step, upgrade to\n  upload-artifact@v7 and download-artifact@v8, and set permissions: {}.\n- pull_request-branch_cleanup.yml: replace the broken v1 action with gh api\n  (URL-encoding branch slashes), guard against fork/default/dependabot PRs,\n  and skip if the branch was already deleted.\nRejected alternative: Keeping jessfraz/branch-cleanup-action or finding\nanother third-party action for branch deletion was rejected because gh api\nis preinstalled on runners and eliminates an unnecessary external dependency.\nRejected alternative: Adding retry loops around same-job artifact downloads\nin parallel.yml was rejected because downloading immediately after uploading\nin the same job is unnecessary when the downstream result job already verifies\nartifact transfer.",
+        "timestamp": "2027-01-02T09:45:27+09:00",
+        "tree_id": "127717c26396745bcb900b3c26059b91bb837724",
+        "url": "https://github.com/yasuhiroki/enjoy-github-actions/commit/519cee87fe51347f2e44f75ddd42f731592eeed6"
       },
       {
         "author": {
@@ -62,11 +62,11 @@
           "username": "yasuhiroki"
         },
         "distinct": true,
-        "id": "c244f44ee2ce952ee6b3db4539d5a4625abd948f",
-        "message": "feat: add reusable event_workflow_call workflow and update print_event composite action\n\nWhy:\nCentralize event inspection logic in a valid, modern GitHub Actions workflow while also fixing the broken 2019 draft composite action.\n\nChosen approach:\n- Add .github/workflows/event_workflow_call.yml triggered by workflow_call so callers can reuse it without checking out the repository and while keeping permissions: {}. It dumps  (metadata only to stay well under the 1 MiB summary limit), sorted env vars, jq-formatted , and current contexts (github, env, vars, job, steps, runner, strategy, matrix, needs, inputs). All expressions pass through env vars to avoid shell injection, and secrets are intentionally omitted.\n- Rewrite .github/actions/print_event/action.yml to valid composite action syntax (runs.using: composite with explicit shell: bash), dumping only contexts allowed inside composite action steps.\n\nRejected alternatives:\n- Calling only the composite action from every event workflow: requires actions/checkout (which needs contents: read and is unsafe on pull_request_target) and cannot access vars, needs, strategy, or matrix contexts.\n- Dumping full  into : risks exceeding the step summary size limit on large payloads.",
-        "timestamp": "2026-12-31T09:38:22+09:00",
-        "tree_id": "5a16dd14d5965600d99b16436a5069d106849680",
-        "url": "https://github.com/yasuhiroki/enjoy-github-actions/commit/c244f44ee2ce952ee6b3db4539d5a4625abd948f"
+        "id": "05e046058165ade956121d2f1f3459c2f3d5f334",
+        "message": "chore(workflows): upgrade outdated GitHub Actions to latest major versions\n\nartifact-as-cache.yml, cache.yml, command-error.yml, and stale.yml still\nreferenced legacy action versions (@v1, @preview, and @master) that target\ndeprecated Node runtimes and mutable branch refs.\n\nUpgrade all remaining outdated action references to their latest major tags:\n- actions/checkout: v1 -> v7\n- actions/upload-artifact: master -> v7\n- actions/download-artifact: master -> v8\n- actions/cache: preview -> v6\n- actions/stale: v1 -> v11 (also quote the cron expression and declare\n  minimal issues/pull-requests write permissions)\nRejected alternative: Leaving these versions pinned only in actions.lock\nwithout upgrading would retain deprecated runtimes and mutable branch refs.",
+        "timestamp": "2027-01-02T09:45:46+09:00",
+        "tree_id": "5f17245ebecdfc59bda9cecf1b6c58289c272130",
+        "url": "https://github.com/yasuhiroki/enjoy-github-actions/commit/05e046058165ade956121d2f1f3459c2f3d5f334"
       },
       {
         "author": {
@@ -80,50 +80,14 @@
           "username": "yasuhiroki"
         },
         "distinct": true,
-        "id": "d054e2688345e9f8caeaa17f9446203809abfb13",
-        "message": "refactor: delegate existing event workflows to reusable workflow\n\nWhy:\nAll 25 generated event workflows duplicated the same inline dump steps, and event_schedule.yml had drifted from them. Updating steps across dozens of files was error-prone and kept unnecessary default permissions.\n\nChosen approach:\n- Update .github/event_base.yml and event_schedule.yml to set permissions: {} and call ./.github/workflows/event_workflow_call.yml.\n- Harden create_event_yml.sh with set -euo pipefail and SCRIPT_DIR resolution while keeping the exact same 25 events in this commit so refactoring stays strictly separated from event additions/removals.\n- Regenerate the 25 existing event_*.yml files.\n\nRejected alternatives:\n- Mixing event additions/removals into the same commit as the template refactor: obscures the diff and violates separating refactoring from behavior changes.",
-        "timestamp": "2026-12-31T09:38:22+09:00",
-        "tree_id": "acf1787500a0ed330045868799418533fb1ad6cf",
-        "url": "https://github.com/yasuhiroki/enjoy-github-actions/commit/d054e2688345e9f8caeaa17f9446203809abfb13"
-      },
-      {
-        "author": {
-          "email": "yasuhiroki.duck@gmail.com",
-          "name": "yasuhiroki",
-          "username": "yasuhiroki"
-        },
-        "committer": {
-          "email": "yasuhiroki.duck@gmail.com",
-          "name": "yasuhiroki",
-          "username": "yasuhiroki"
-        },
-        "distinct": true,
-        "id": "88a20de1fa29d18c834ae9eada942431ba8b185a",
-        "message": "feat: align event workflows with latest GitHub Actions event specification\n\nWhy:\nThe event playground was based on 2019-era triggers: it included removed/unsupported events, missed newer GitHub Actions triggers, and relied on bare on: pull_request which only fires on opened, synchronize, and reopened.\n\nChanges:\n- Remove unsupported/sunset event workflows: member (webhook-only, not a workflow trigger), project, project_card, and project_column (Projects classic sunset).\n- Add 6 standard simple events via create_event_yml.sh: branch_protection_rule, discussion, discussion_comment, merge_group, registry_package, release.\n- Update event_pull_request.yml and add event_pull_request_target.yml to explicitly subscribe to all 21 pull_request activity types while keeping permissions: {} and no checkout.\n- Add event_workflow_dispatch.yml showcasing all input types (string, boolean, choice, number, environment) with required: false so manual runs succeed even when no Environments are configured, forwarding inputs JSON to event_workflow_call.yml.\n- Add event_workflow_run.yml (watching event push and event workflow_dispatch across requested, in_progress, completed) and event_image_version.yml (wildcard names/versions).\n- Keep events with custom trigger options outside create_event_yml.sh so regenerating simple events never overwrites customized files.\n\nRejected alternatives:\n- Generating pull_request from event_base.yml: bare on: pull_request omits 18 activity types, limiting experimentation.\n- Keeping project*/member files: they cannot trigger workflows under current GitHub Actions specifications.\n- Adding pull_request_comment: not a valid trigger; PR timeline comments use issue_comment.",
-        "timestamp": "2026-12-31T09:38:22+09:00",
-        "tree_id": "fd3df46891679a047a2556636ec84e11280395dd",
-        "url": "https://github.com/yasuhiroki/enjoy-github-actions/commit/88a20de1fa29d18c834ae9eada942431ba8b185a"
-      },
-      {
-        "author": {
-          "email": "yasuhiroki.duck@gmail.com",
-          "name": "yasuhiroki",
-          "username": "yasuhiroki"
-        },
-        "committer": {
-          "email": "yasuhiroki.duck@gmail.com",
-          "name": "yasuhiroki",
-          "username": "yasuhiroki"
-        },
-        "distinct": true,
-        "id": "c7877e1c84268baabdb70c7ba6b2e07b8d48fd4e",
-        "message": "docs: update README with latest event workflows documentation\n\nWhy:\nDocument the updated 33 event workflows, reusable workflow architecture, composite action fix, removed obsolete events, and regeneration command while fixing the stale badge URL.\n\nChanges:\n- Update the top status badge URL to actions/workflows/event_push.yml/badge.svg.\n- Add documentation listing the 26 generated standard events, 7 individually maintained events, output details, removed/unsupported events (member, project*, pull_request_comment), and regeneration command.\n- Preserve existing memo sections.",
-        "timestamp": "2026-12-31T09:38:22+09:00",
-        "tree_id": "4634c973d3fd553031722ed9228e5cb2d28c7cb8",
-        "url": "https://github.com/yasuhiroki/enjoy-github-actions/commit/c7877e1c84268baabdb70c7ba6b2e07b8d48fd4e"
+        "id": "303c9df9a4b0f3cfa7b1b2fe9671100b7ba25e7e",
+        "message": "build(workflows): pin workflow action dependencies with actions.lock\n\nEven exact version tags can be moved upstream, exposing workflows to\nunreviewed changes.\n\nGenerate .github/workflows/actions.lock with gh actions-lock to pin all 6\nexternal actions across 7 workflows to verified commit SHAs, narrowing\npartial major tags to their highest matching full semver tags:\n- actions/checkout@v7.0.1\n- actions/upload-artifact@v7.0.2\n- actions/download-artifact@v8.0.2\n- actions/cache@v6.1.0\n- release-drafter/release-drafter@v8.1.0\n- actions/stale@v11.0.0\nRejected alternative: Using --no-narrow was rejected because full semver\ntags rarely move compared to major-only tags, reducing lockfile churn while\nkeeping pins readable.\n\nVerified with gh actions-lock --verify (valid: true, 45 workflows valid;\nonly non-blocking container-image warnings remain on matrix_container*.yml\nbecause those images are chosen dynamically at runtime).",
+        "timestamp": "2027-01-02T09:46:13+09:00",
+        "tree_id": "26c563bda68f302fa0eb6d433da6bdc6057833fa",
+        "url": "https://github.com/yasuhiroki/enjoy-github-actions/commit/303c9df9a4b0f3cfa7b1b2fe9671100b7ba25e7e"
       }
     ],
-    "compare": "https://github.com/yasuhiroki/enjoy-github-actions/compare/1b7abe25192d...c7877e1c8426",
+    "compare": "https://github.com/yasuhiroki/enjoy-github-actions/compare/cbd4cdf12450...303c9df9a4b0",
     "created": false,
     "deleted": false,
     "forced": false,
@@ -139,11 +103,11 @@
         "username": "yasuhiroki"
       },
       "distinct": true,
-      "id": "c7877e1c84268baabdb70c7ba6b2e07b8d48fd4e",
-      "message": "docs: update README with latest event workflows documentation\n\nWhy:\nDocument the updated 33 event workflows, reusable workflow architecture, composite action fix, removed obsolete events, and regeneration command while fixing the stale badge URL.\n\nChanges:\n- Update the top status badge URL to actions/workflows/event_push.yml/badge.svg.\n- Add documentation listing the 26 generated standard events, 7 individually maintained events, output details, removed/unsupported events (member, project*, pull_request_comment), and regeneration command.\n- Preserve existing memo sections.",
-      "timestamp": "2026-12-31T09:38:22+09:00",
-      "tree_id": "4634c973d3fd553031722ed9228e5cb2d28c7cb8",
-      "url": "https://github.com/yasuhiroki/enjoy-github-actions/commit/c7877e1c84268baabdb70c7ba6b2e07b8d48fd4e"
+      "id": "303c9df9a4b0f3cfa7b1b2fe9671100b7ba25e7e",
+      "message": "build(workflows): pin workflow action dependencies with actions.lock\n\nEven exact version tags can be moved upstream, exposing workflows to\nunreviewed changes.\n\nGenerate .github/workflows/actions.lock with gh actions-lock to pin all 6\nexternal actions across 7 workflows to verified commit SHAs, narrowing\npartial major tags to their highest matching full semver tags:\n- actions/checkout@v7.0.1\n- actions/upload-artifact@v7.0.2\n- actions/download-artifact@v8.0.2\n- actions/cache@v6.1.0\n- release-drafter/release-drafter@v8.1.0\n- actions/stale@v11.0.0\nRejected alternative: Using --no-narrow was rejected because full semver\ntags rarely move compared to major-only tags, reducing lockfile churn while\nkeeping pins readable.\n\nVerified with gh actions-lock --verify (valid: true, 45 workflows valid;\nonly non-blocking container-image warnings remain on matrix_container*.yml\nbecause those images are chosen dynamically at runtime).",
+      "timestamp": "2027-01-02T09:46:13+09:00",
+      "tree_id": "26c563bda68f302fa0eb6d433da6bdc6057833fa",
+      "url": "https://github.com/yasuhiroki/enjoy-github-actions/commit/303c9df9a4b0f3cfa7b1b2fe9671100b7ba25e7e"
     },
     "pusher": {
       "email": "yasuhiroki.duck@gmail.com",
@@ -235,9 +199,9 @@
       "private": false,
       "pull_request_creation_policy": "all",
       "pulls_url": "https://api.github.com/repos/yasuhiroki/enjoy-github-actions/pulls{/number}",
-      "pushed_at": 1798678113,
+      "pushed_at": 1798850900,
       "releases_url": "https://api.github.com/repos/yasuhiroki/enjoy-github-actions/releases{/id}",
-      "size": 159,
+      "size": 176,
       "ssh_url": "git@github.com:yasuhiroki/enjoy-github-actions.git",
       "stargazers": 3,
       "stargazers_count": 3,
@@ -280,20 +244,20 @@
     }
   },
   "workflow_ref": "yasuhiroki/enjoy-github-actions/.github/workflows/commit_and_push.yml@refs/heads/master",
-  "workflow_sha": "c7877e1c84268baabdb70c7ba6b2e07b8d48fd4e",
+  "workflow_sha": "303c9df9a4b0f3cfa7b1b2fe9671100b7ba25e7e",
   "repository_id": "168330342",
   "triggering_actor": "yasuhiroki",
   "workspace": "/home/runner/work/enjoy-github-actions/enjoy-github-actions",
   "action": "__run",
   "event_path": "/home/runner/work/_temp/_github_workflow/event.json",
-  "action_repository": "",
-  "action_ref": "",
-  "path": "/home/runner/work/_temp/_runner_file_commands/add_path_13f16731-dd86-4393-b4f0-7672bb32f3a2",
-  "env": "/home/runner/work/_temp/_runner_file_commands/set_env_13f16731-dd86-4393-b4f0-7672bb32f3a2",
-  "step_summary": "/home/runner/work/_temp/_runner_file_commands/step_summary_13f16731-dd86-4393-b4f0-7672bb32f3a2",
-  "state": "/home/runner/work/_temp/_runner_file_commands/save_state_13f16731-dd86-4393-b4f0-7672bb32f3a2",
-  "output": "/home/runner/work/_temp/_runner_file_commands/set_output_13f16731-dd86-4393-b4f0-7672bb32f3a2",
-  "artifacts": "/home/runner/work/_temp/_runner_file_commands/artifacts_13f16731-dd86-4393-b4f0-7672bb32f3a2",
-  "artifacts_list": "/home/runner/work/_temp/_runner_file_commands/artifacts_list_13f16731-dd86-4393-b4f0-7672bb32f3a2"
+  "action_repository": "actions/checkout",
+  "action_ref": "v7.0.1",
+  "path": "/home/runner/work/_temp/_runner_file_commands/add_path_b291182b-76fd-4f01-beb7-9279d7888211",
+  "env": "/home/runner/work/_temp/_runner_file_commands/set_env_b291182b-76fd-4f01-beb7-9279d7888211",
+  "step_summary": "/home/runner/work/_temp/_runner_file_commands/step_summary_b291182b-76fd-4f01-beb7-9279d7888211",
+  "state": "/home/runner/work/_temp/_runner_file_commands/save_state_b291182b-76fd-4f01-beb7-9279d7888211",
+  "output": "/home/runner/work/_temp/_runner_file_commands/set_output_b291182b-76fd-4f01-beb7-9279d7888211",
+  "artifacts": "/home/runner/work/_temp/_runner_file_commands/artifacts_b291182b-76fd-4f01-beb7-9279d7888211",
+  "artifacts_list": "/home/runner/work/_temp/_runner_file_commands/artifacts_list_b291182b-76fd-4f01-beb7-9279d7888211"
 }
 ```
